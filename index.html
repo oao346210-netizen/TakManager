@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Arcade</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="machine" aria-label="Task Arcade dashboard">
+      <header class="top-panel">
+        <div>
+          <p class="eyebrow">Task Arcade</p>
+          <h1>Clear work. Pull the lever.</h1>
+        </div>
+        <div class="token-meter" aria-live="polite">
+          <span id="tokenCount">0</span>
+          <small>spin tokens</small>
+        </div>
+      </header>
+
+      <div class="cabinet-grid">
+        <section class="todo-console" aria-labelledby="tasksTitle">
+          <div class="section-heading">
+            <h2 id="tasksTitle">Mission Queue</h2>
+            <button id="clearDoneBtn" class="icon-button" type="button" title="Clear completed tasks" aria-label="Clear completed tasks">⌫</button>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <label class="sr-only" for="taskInput">New task</label>
+            <input id="taskInput" type="text" maxlength="80" autocomplete="off" placeholder="Add one thing to finish...">
+            <button type="submit" title="Add task" aria-label="Add task">+</button>
+          </form>
+
+          <div class="stats-strip" aria-label="Task progress">
+            <span><strong id="openCount">0</strong> open</span>
+            <span><strong id="doneCount">0</strong> cleared</span>
+            <span><strong id="streakCount">0</strong> combo</span>
+          </div>
+
+          <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="slot-console" aria-labelledby="slotTitle">
+          <div class="slot-header">
+            <div>
+              <p class="eyebrow">Reward Game</p>
+              <h2 id="slotTitle">Neon Slot</h2>
+            </div>
+            <div class="token-meter token-meter-mobile" aria-live="polite">
+              <span id="mobileTokenCount">0</span>
+              <small>spin tokens</small>
+            </div>
+            <div class="jackpot">777</div>
+          </div>
+
+          <div class="reel-window" aria-label="Slot machine reels">
+            <div class="reel"><span id="reelA">☎</span></div>
+            <div class="reel"><span id="reelB">★</span></div>
+            <div class="reel"><span id="reelC">◆</span></div>
+          </div>
+
+          <p id="slotMessage" class="slot-message" aria-live="polite">Complete a task to earn a spin.</p>
+
+          <div class="controls">
+            <button id="spinBtn" class="spin-button" type="button" disabled>
+              <span class="button-light"></span>
+              Spin
+            </button>
+            <button id="leverBtn" class="lever" type="button" disabled aria-label="Pull lever">
+              <span></span>
+            </button>
+          </div>
+
+          <div class="controller-row" aria-hidden="true">
+            <div class="joystick"><span></span></div>
+            <div class="remote">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="collection" aria-labelledby="collectionTitle">
+        <div class="section-heading">
+          <h2 id="collectionTitle">Old Phone Shelf</h2>
+          <span id="collectionCount">0 / 8</span>
+        </div>
+        <div id="phoneShelf" class="phone-shelf"></div>
+      </section>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <label>
+        <input type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <button type="button" title="Delete task" aria-label="Delete task">×</button>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
